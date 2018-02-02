@@ -111,7 +111,7 @@ express.response.json = function (json) {
 ### 服务监控面板
 **代码文件**: *midware/monitor.js*  
 可以打开这个地址查看服务监控面板(首次会有http auth认证): /dashboard
-![](/assets/posts/20180202/dashboard.png)
+![](https://github.com/xiaozhongliu/xiaozhongliu.github.io/blob/master/assets/posts/20180202/dashboard.png)
 
 ### Jest接口测试
 **代码文件**: *test/base.test.js*  
