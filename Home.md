@@ -22,7 +22,7 @@
 首次运行项目进行测试, 请先执行[User.sync()](http://docs.sequelizejs.com/manual/tutorial/models-definition.html#database-synchronization)将表结构同步到数据库.  
 服务运行起来之后, 直接使用postman来实验提供的接口:  
 [![Run in Postman](https://run.pstmn.io/button.svg)](https://app.getpostman.com/run-collection/8604e2c0f63b4137dd70#?env%5Bz_home%20dev%5D=W3siZW5hYmxlZCI6dHJ1ZSwia2V5IjoiTk9ERV9TRUVEX0hPU1QiLCJ2YWx1ZSI6Imh0dHA6Ly9sb2NhbGhvc3Q6ODAwMSIsInR5cGUiOiJ0ZXh0In0seyJlbmFibGVkIjp0cnVlLCJrZXkiOiJVU0VSX1NZU1RFTV9IT1NUIiwidmFsdWUiOiJodHRwOi8vbG9jYWxob3N0OjMxMDAiLCJ0eXBlIjoidGV4dCJ9LHsiZW5hYmxlZCI6dHJ1ZSwia2V5IjoiU1BSSU5HX1NFRURfSE9TVCIsInZhbHVlIjoiaHR0cDovL2xvY2FsaG9zdDo5MTA1IiwidHlwZSI6InRleHQifSx7ImVuYWJsZWQiOnRydWUsImtleSI6IkZFSUdOX0NPTlNVTUVSIiwidmFsdWUiOiJodHRwOi8vbG9jYWxob3N0Ojg3NjIiLCJ0eXBlIjoidGV4dCJ9LHsiZW5hYmxlZCI6dHJ1ZSwia2V5IjoiWlVVTF9HQVRFV0FZIiwidmFsdWUiOiJodHRwOi8vbG9jYWxob3N0Ojg3NjMiLCJ0eXBlIjoidGV4dCJ9XQ==)
-![](/assets/posts/20180202/postman.png)
+![](https://github.com/xiaozhongliu/xiaozhongliu.github.io/blob/master/assets/posts/20180202/postman.png)
 
 ### 路由注册扩展
 **代码文件**: *router.js*  
@@ -103,9 +103,9 @@ express.response.json = function (json) {
 }
 ```
 支持日志在线预览, 可在浏览器查看日志文件内容(首次会有http auth认证):
-![](/assets/posts/20180202/httpauth.png)
+![](https://github.com/xiaozhongliu/xiaozhongliu.github.io/blob/master/assets/posts/20180202/httpauth.png)
 
-![](/assets/posts/20180202/httplog.png)
+![](https://github.com/xiaozhongliu/xiaozhongliu.github.io/blob/master/assets/posts/20180202/httplog.png)
 当然如果使用的ELK(或者Elastic Stack), 则对于一次请求最好就输出一行json, 以方便logstash或者filebeat抓取.
 
 ### 服务监控面板
@@ -146,7 +146,7 @@ describe('base ctrl tests', () => {
 })
 ```
 执行npm t, 测试结果如下:  
-![](/assets/posts/20180202/testresult.png)
+![](https://github.com/xiaozhongliu/xiaozhongliu.github.io/blob/master/assets/posts/20180202/testresult.png)
 
 ### thunk函数包装
 **代码文件**: *service/*.js*  
