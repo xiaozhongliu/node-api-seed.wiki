@@ -1,5 +1,5 @@
 ### 项目目录结构
-```txt
+```text
     .vscode          VSC服务调试/测试调试配置  
     config           多环境服务配置, 不依赖外部逻辑  
     ctrl             控制器, 基本与路由对应  
@@ -34,7 +34,7 @@
 **代码文件**: *midware/validate.js* & *util/validator.js*  
 按约定声明与控制器名称相同的接口数据校验规则集合, 即可在请求时进行验证. 例如:
 
-```
+```js
 /**
 * validate api: login
 */
@@ -47,7 +47,7 @@ login: [
 ```
 类型校验方法大多是express-validator模块提供的, 可以自定义类型及其校验方法. 例如:
 
-```
+```js
 isHash(value) {
     return /^[a-f0-9]{32}$/i.test(value)
 },
@@ -64,7 +64,7 @@ ts或token未传则会直接回绝请求, 这个可以过滤掉95%以上的无�
 ts和token对校验失败回绝请求, 不会执行后续业务逻辑.
 ts和token的计算规则参考中间件代码, 客户端要以相同的规则计算后传入, 参考postman中Pre-request Script:
 
-```
+```js
 let ts = new Date().getTime();
 let TOKEN = "08fbf466b37a924a8b3d3b2e6d190ef3";
 
@@ -76,7 +76,7 @@ postman.setGlobalVariable("token", CryptoJS.MD5(TOKEN+ts));
 **代码文件**: *util/extender.js*  
 给express的response添加扩展方法, 简化使用. 例如:
 
-```
+```js
 // 无需返回数据
 res.success()
 
@@ -96,7 +96,7 @@ res.success({
 **代码文件**: *midware/httplog.js*  
 记录请求地址, 请求数据, 响应数据, 响应状态码及处理时长. 例如:
 
-```
+```text
 2018-02-02 13:23:46 - [B1qkId-Lf] Start  POST /login
 2018-02-02 13:23:46 - [B1qkId-Lf] Data   {"sysType":1,"username":"unittest","password":"e10adc3949ba59abbe56e057f20f883e"}
 2018-02-02 13:23:46 - [B1qkId-Lf] Resp   {"code":1,"msg":"success","data":{"accessToken":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InVuaXR0ZXN0IiwiaWF0IjoxNTE3NTQ5MDI2LCJleHAiOjE1MTg0MTMwMjZ9.-U4P6ksOUN6WsmI3ZEWow9npYDmO-QI020eVY5Mg2bQ","sysType":1,"username":"unittest","avatar":"https://nodejs.org/static/images/logo.svg"}}
@@ -109,7 +109,7 @@ res.success({
 高并发时可通过请求ID来找到同一次请求的多行日志记录.  
 通过给原生res.json方法增加一个切面来实现非侵入记录响应数据:
 
-```
+```js
 // add a logging aspect to the primary res.json function
 const origin = express.response.json
 express.response.json = function (json) {
@@ -133,7 +133,7 @@ express.response.json = function (json) {
 已经集成VSC Jest测试配置, 选择Jest All这个profile, 加断点并F5即可开始调试. 或者对当前打开的文件选择Jest File这个profile.  
 我开始用Jest的时候它才8000多star, 和ava差不多并列第三, 但现在已经排第一了, 不得不服自己的眼光, 啊哈哈哈哈...嗝. 样例:
 
-```
+```js
 describe('base ctrl tests', () => {
 
     test('login succeeds    ', async () => {
@@ -167,7 +167,7 @@ describe('base ctrl tests', () => {
 提供了3个基于jsonwebtoken (jwt) 的接口示例: 注册, 登录, 验证.  
 验证接口仅供参考, 实际使用时应在中间件中验证jwt, 这样的中间件类似:
 
-```
+```js
 module.exports = async (req, res, next) => {
     if (
         ![
@@ -215,7 +215,7 @@ module.exports = async (req, res, next) => {
 node进化到今天, 用原生async/await做代码异步流程控制也已经好久了. 很多库提供了基于promise的API, 但难免还有很多基于thunk的库, 或者同时提供了promise的API但还不完善的库.  
 对于thunk函数我们可以使用node提供的util.promisify来包装为promise. 例如:
 
-```
+```js
    /**
     * set value of a hash field
     * @param {string} key      hash key
